@@ -1,0 +1,35 @@
+function Reproductor() {
+  this.estado = "detenido"; // Punto 1: estado inicial
+
+  this.play = function() {
+    if (this.estado === "detenido" || this.estado === "pausado") {
+      this.estado = "reproduciendo";
+      console.log("Reproduciendo música...");
+    } else {
+      console.log("Ya se está reproduciendo música.");
+    }
+  };
+
+  this.pausar = function() {
+    if (this.estado === "reproduciendo") {
+      this.estado = "pausado";
+      console.log("Música pausada.");
+    } else {
+      console.log("No hay música reproduciéndose.");
+    }
+  };
+
+  this.detener = function() {
+    this.estado = "detenido";
+    console.log("Música detenida.");
+  };
+}
+
+// Prueba
+const miReproductor = new Reproductor();
+
+miReproductor.play();     // Reproduciendo música...
+miReproductor.pausar();   // Música pausada.
+miReproductor.play();     // Reproduciendo música...
+miReproductor.detener();  // Música detenida.
+miReproductor.pausar();   // No hay música reproduciéndose.
